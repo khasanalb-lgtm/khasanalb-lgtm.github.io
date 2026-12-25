@@ -151,10 +151,10 @@ td, thead th + th { text-align: right; }
 .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px 56px; align-items: end; }
 .split p { margin: 0; }
 .videos { display: grid; grid-template-columns: 1.45fr 1fr 1fr; align-items: end; gap: 16px; margin-top: 44px; }
-.videos img { width: 100%; object-fit: cover; aspect-ratio: 1; border-radius: var(--round); }
+.videos video { display: block; width: 100%; height: auto; object-fit: cover; aspect-ratio: 1; border-radius: var(--round); background: var(--silver); }
 .videos a { display: grid; grid-template-columns: minmax(0, 1fr); text-decoration: none; border-radius: var(--round); }
 .videos a:hover p { background: var(--white); }
-.videos img, .videos p { grid-area: 1 / 1; }
+.videos video, .videos p { grid-area: 1 / 1; }
 .videos p { position: relative; place-self: end start; margin: 16px; padding: 9px 20px; border-radius: 24px; background: rgb(255 255 255 / .7); font-weight: 500; }
 .videos li:first-child p { margin: 24px; padding: 12px 26px; border-radius: 32px; font-size: 20px; }
 .watch { justify-self: start; margin-top: 12px; padding: 11px 22px; border-radius: 24px; background: var(--ink); color: var(--white); font-weight: 700; line-height: 22px; text-align: center; transition: background .2s; }
@@ -250,6 +250,8 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   .lens { border-radius: 18px; min-width: 0; }
   .videos { grid-template-columns: 1fr 1fr; gap: 10px; }
   .videos li:first-child { grid-column: 1 / -1; }
+  .videos li:first-child p { margin: 14px; padding: 7px 18px; font-size: 16px; }
+  .videos li:first-child strong { font-size: 22px; }
   .videos li:not(:first-child) p { margin: 10px; padding: 6px 14px; font-size: 15px; }
   .watch { justify-self: stretch; padding-inline: 2px; font-size: 14px; }
   .listings { grid-template-columns: 1fr 1fr; gap: 10px; }

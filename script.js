@@ -128,6 +128,29 @@ if (links.length) {
   links.forEach((a) => spy.observe($(a.hash)));
 }
 
+// The three second loops play only while they are on screen.
+const toggleVideos = $("#video-toggle");
+if (toggleVideos) {
+  const videos = [...document.querySelectorAll(".videos video")];
+  const onScreen = new Set();
+  let playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const update = () => {
+    videos.forEach((video) => {
+      if (playing && onScreen.has(video)) video.play().catch(() => {});
+      else video.pause();
+    });
+    toggleVideos.textContent = playing ? "Pause the videos" : "Play the videos";
+  };
+  const watcher = new IntersectionObserver((entries) => {
+    for (const entry of entries) onScreen[entry.isIntersecting ? "add" : "delete"](entry.target);
+    update();
+  }, { threshold: .25 });
+  videos.forEach((video) => watcher.observe(video));
+  toggleVideos.addEventListener("click", () => { playing = !playing; update(); });
+  toggleVideos.hidden = false;
+  update();
+}
+
 // CV filter: mark the lines that match the role.
 const filter = $(".filter");
 if (filter) {
