@@ -102,13 +102,26 @@ if (chart) {
   showMetric(metrics[0]);
   window.addGlass?.(lens);
 }
+
+// On a phone the menu scrolls sideways, so keep the current item in view.
+const nav = $("nav");
+function centre(link) {
+  const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  nav.scrollTo({ left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2, behavior: smooth ? "smooth" : "auto" });
+}
+const here = $("[aria-current]", nav);
+if (here) centre(here);
+
 // Mark the menu item for the section on screen.
 const links = [...document.querySelectorAll('nav a[href^="#"]')];
 if (links.length) {
   const spy = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       const link = links.find((a) => a.hash === "#" + entry.target.id);
-      if (entry.isIntersecting) link.setAttribute("aria-current", "true");
+      if (entry.isIntersecting) {
+        link.setAttribute("aria-current", "true");
+        centre(link);
+      }
       else link.removeAttribute("aria-current");
     }
   }, { rootMargin: "-45% 0px -54% 0px" });
