@@ -113,7 +113,8 @@ figcaption { margin-top: 10px; font-size: 15px; color: var(--soft); }
 .years th span { color: var(--soft); }
 .years p { margin: 20px 0 0; max-width: 72ch; }
 
-/* Chart */.chart { margin-top: 72px; background: var(--silver); border-radius: var(--round); padding: clamp(20px, 3.4vw, 44px); }
+/* Chart */
+.chart { margin-top: 72px; background: var(--silver); border-radius: var(--round); padding: clamp(20px, 3.4vw, 44px); }
 .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; }
 .text-button { background: none; border: 0; padding: 10px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .text-button:hover { text-decoration-thickness: 2px; }
@@ -157,6 +158,22 @@ td, thead th + th { text-align: right; }
 .pair { display: grid; gap: 18px; margin: 18px 0 24px; }
 .pair dd { width: var(--w); min-width: max-content; background: var(--ink); color: var(--white); padding: 14px 16px; font-size: 22px; font-weight: 800; }
 
+/* E-commerce */
+.shops { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 56px; margin-top: 44px; }
+.shops > div { border-top: 3px solid var(--ink); padding-top: 18px; }
+.shops dt { font-size: clamp(22px, 2.4vw, 30px); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.shops p { margin: 8px 0 20px; max-width: 40ch; }
+.listing { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px 56px; align-items: start; margin-top: 26px; }
+.listing figure, .search figure { margin: 0; }
+.stages li { padding: 15px 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.stages li:first-child { border-top: 0; padding-top: 0; }
+.stages strong { display: block; font-size: 20px; letter-spacing: -.01em; }
+.title-parts { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 26px; }
+.title-parts dt { color: var(--soft); font-size: 15px; }
+.title-parts dd { font-size: clamp(24px, 3.1vw, 40px); font-weight: 800; letter-spacing: -.035em; line-height: 1.15; padding-bottom: 8px; border-bottom: 3px solid var(--ink); }
+.search { display: grid; grid-template-columns: 1fr 1.35fr; gap: 28px 56px; align-items: start; margin-top: 40px; }
+.search p { margin: 0 0 16px; }
+
 /* Content */
 .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px 56px; align-items: end; }
 .split p { margin: 0; }
@@ -165,12 +182,17 @@ td, thead th + th { text-align: right; }
 .videos a { display: grid; grid-template-columns: minmax(0, 1fr); text-decoration: none; border-radius: var(--round); }
 .videos a:hover p { background: var(--white); }
 .videos video, .videos p { grid-area: 1 / 1; }
+.idea { margin-top: 12px; line-height: 1.4; max-width: 44ch; }
+.idea strong { display: block; }
+.videos.reels { grid-template-columns: 1fr 1fr 1fr; align-items: start; }
+.videos.reels video { aspect-ratio: 4 / 5; object-position: 50% 32%; }
+.videos.reels .idea strong { font-size: 20px; letter-spacing: -.01em; }
 .videos p { position: relative; place-self: end start; margin: 16px; padding: 9px 20px; border-radius: 24px; background: rgb(255 255 255 / .7); font-weight: 500; }
 .videos li:first-child p { margin: 24px; padding: 12px 26px; border-radius: 32px; font-size: 20px; }
 .watch { justify-self: start; margin-top: 12px; padding: 11px 22px; border-radius: 24px; background: var(--ink); color: var(--white); font-weight: 700; line-height: 22px; text-align: center; transition: background .2s; }
 .videos a:hover .watch { background: #35383b; }
-.videos li:first-child strong { font-size: 30px; letter-spacing: -.02em; }
-#content h3 { margin-top: 72px; font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.02em; }
+.videos li:first-child p strong { font-size: 30px; letter-spacing: -.02em; }
+#content h3, #ecommerce h3 { margin-top: 72px; font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.02em; }
 .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 20px; margin-top: 26px; }
 .products img { width: 100%; aspect-ratio: 1.1; object-fit: cover; border-radius: 24px; border: 1px solid var(--line); }
 .products p { margin: 14px 0 0; }
@@ -230,8 +252,12 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   .cv-tools { position: static; margin-top: 40px; }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 980px) {
   nav a { padding: 0 11px; }
+}
+
+@media (max-width: 880px) {
+  nav a { padding: 0 7px; font-size: 15px; }
 }
 
 /* Phone: the menu moves to a glass bar within thumb reach. */
@@ -248,7 +274,7 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   h1 { font-size: clamp(56px, 19vw, 140px); }
   .lead { margin-top: 24px; }
   .jobs a { grid-template-columns: 1fr; gap: 14px; padding: 24px 0; }
-  .job, .live, .split, .findings ol { grid-template-columns: 1fr; }
+  .job, .live, .split, .findings ol, .shops, .listing, .search { grid-template-columns: 1fr; }
   .huge { font-size: 43vw; }
   .chart { margin-inline: -8px; }
   .segments { display: grid; grid-template-columns: 1fr 1fr; border-radius: 24px; }
@@ -259,6 +285,7 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   .proof-pair { grid-template-columns: 1fr; }
   .proof figure:first-of-type .shot img { width: 760px; max-width: none; }
   .proof .proof-pair figure:last-child .shot img { width: 100%; }
+  .listing .shot img, .search .shot img { width: 640px; max-width: none; }
   .years th span { display: block; font-size: 14px; }
   .years td, .years thead th + th { padding-left: 10px; font-size: 14px; }
   table { font-size: 15px; }
@@ -266,7 +293,9 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   .videos { grid-template-columns: 1fr 1fr; gap: 10px; }
   .videos li:first-child { grid-column: 1 / -1; }
   .videos li:first-child p { margin: 14px; padding: 7px 18px; font-size: 16px; }
-  .videos li:first-child strong { font-size: 22px; }
+  .videos li:first-child p strong { font-size: 22px; }
+  .videos.reels { grid-template-columns: 1fr; gap: 28px; }
+  .videos.reels .watch { justify-self: start; padding-inline: 22px; font-size: 16px; }
   .videos li:not(:first-child) p { margin: 10px; padding: 6px 14px; font-size: 15px; }
   .watch { justify-self: stretch; padding-inline: 2px; font-size: 14px; }
   .listings { grid-template-columns: 1fr 1fr; gap: 10px; }
