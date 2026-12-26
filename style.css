@@ -102,8 +102,18 @@ main > section:not(.hero) { padding-top: clamp(88px, 12vw, 168px); }
 .facts dt { color: var(--soft); }
 .facts dd { font-size: 30px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 
-/* Chart */
-.chart { margin-top: 72px; background: var(--silver); border-radius: var(--round); padding: clamp(20px, 3.4vw, 44px); }
+/* Dashboard screenshots and earlier years */
+.proof, .years { margin-top: 72px; }
+.proof h3, .years h3 { font-size: clamp(24px, 2.8vw, 34px); letter-spacing: -.02em; }
+.proof figure { margin: 26px 0 0; }
+.proof-pair { display: grid; grid-template-columns: 2.1fr 1fr; gap: 0 20px; }
+.shot { overflow-x: auto; padding: 14px; border: 1px solid var(--line); border-radius: 24px; background: var(--white); }
+.shot img { width: 100%; height: auto; }
+figcaption { margin-top: 10px; font-size: 15px; color: var(--soft); }
+.years th span { color: var(--soft); }
+.years p { margin: 20px 0 0; max-width: 72ch; }
+
+/* Chart */.chart { margin-top: 72px; background: var(--silver); border-radius: var(--round); padding: clamp(20px, 3.4vw, 44px); }
 .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; }
 .text-button { background: none; border: 0; padding: 10px 0; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 .text-button:hover { text-decoration-thickness: 2px; }
@@ -246,6 +256,11 @@ footer { padding-top: clamp(96px, 13vw, 180px); padding-bottom: 72px; }
   .plot { margin-left: 22px; }
   .month { font-size: 0; }
   .month::first-letter { font-size: 14px; }
+  .proof-pair { grid-template-columns: 1fr; }
+  .proof figure:first-of-type .shot img { width: 760px; max-width: none; }
+  .proof .proof-pair figure:last-child .shot img { width: 100%; }
+  .years th span { display: block; font-size: 14px; }
+  .years td, .years thead th + th { padding-left: 10px; font-size: 14px; }
   table { font-size: 15px; }
   .lens { border-radius: 18px; min-width: 0; }
   .videos { grid-template-columns: 1fr 1fr; gap: 10px; }
